@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+
+<body>
+
+    <header style="display: flex;">
+        <h1>Weather</h1>
+        <nav style="font-size:32px;list-style: none; background: #45f02f ; color:aliceblue; padding-right: 30px; ">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact US</a>
+        </nav>
+    </header>
+
+
+
+    <section id="contact" style="padding:50px 20px; background:#ffffffcc;">
+        <div style="max-width:800px; margin:auto;">
+            <h2 style="text-align:center; font-size:32px; color:#11e73c; margin-bottom:20px;">Contact Us</h2>
+            <p style="text-align:center; color:#555; margin-bottom:30px;">Have questions or feedback? Send us a message.
+            </p>
+
+            <form id="contactForm" style="display:flex; flex-direction:column; gap:15px;">
+                <input type="text" id="name" placeholder="Your Name" required
+                    style="padding:12px; border-radius:10px; border:1px solid #ccc;">
+                <input type="email" id="email" placeholder="Your Email" required
+                    style="padding:12px; border-radius:10px; border:1px solid #ccc;">
+                <textarea id="message" rows="5" placeholder="Your Message" required
+                    style="padding:12px; border-radius:10px; border:1px solid #ccc;"></textarea>
+
+                <button type="submit"
+                    style="padding:14px; background:#0eeb19; color:#fff; border:none; border-radius:10px; font-size:16px; cursor:pointer;">
+                    Send Message
+                </button>
+            </form>
+
+            <p id="successMsg" style="display:none; margin-top:15px; color:green; text-align:center; font-weight:600;">
+                Message sent successfully!
+            </p>
+
+            <p style="margin-top:20px; text-align:center; color:#666;">Or send email directly:
+                <strong>globadigital111@gmail.com</strong></p>
+        </div>
+    </section>
+    <footer>
+        <p>© 2026 Massom Pari</p>
+    </footer>
+
+    <script src="/weather.js" type="module"></script>
+
+</body>
+
+</html>

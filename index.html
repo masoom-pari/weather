@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, sans-serif;
+        }
+
+        body {
+            /* background: url('background.png') no-repeat center/cover; */
+            background: url('https://static.vecteezy.com/system/resources/thumbnails/021/746/785/small_2x/holding-a-tree-in-a-ball-ecology-and-environment-concept-with-generative-ai-photo.jpg') no-repeat center center/cover;
+
+            min-height: 100vh;
+            /* color:  #fff; */
+        }
+
+        .overlay {
+            /* background: rgba(255, 255, 255, 0.6); */
+            /* background: url('https://static.vecteezy.com/system/resources/thumbnails/021/746/785/small_2x/holding-a-tree-in-a-ball-ecology-and-environment-concept-with-generative-ai-photo.jpg') no-repeat center center/cover; */
+
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            /* background: rgb(121, 247, 99); */
+        }
+
+        header h1 {
+            color: #fff;
+            font-size: 28px;
+        }
+        .nav {
+             background: #15f312;
+            color: #15f312; */
+            border:2px solid white;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color:  #fff;
+            color: rgb(13, 233, 28);
+
+            /* color:rgba(249, 242, 242, 0.832) ; */
+            font-weight:700;
+            font-size: 20px;
+            /* fill: #f1f1f1;
+             */
+            /* background: #15f312; */
+            border: #fff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            /* color: #eff8f3; */
+            color:white ;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 10px 0;
+            color: #e4edea;
+        }
+
+        .card {
+            margin: 30px auto;
+            padding: 20px;
+            width: 350px;
+            background: rgb(135, 248, 113);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            /* filter: blur(1px); */
+        }
+
+        .search-box {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px 0 0 10px;
+            background: #f1f1f1;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #15f312;
+            /* color: rgb(239, 242, 237); */
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+        }
+
+        .weather-info {
+            margin-top: 20px;
+        }
+
+        .weather-info h3 {
+            font-size: 22px;
+        }
+
+        .grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .box {
+            /* background: #f0fdf4; */
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            width: 90px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            /* background: #eaf7ef; */
+            margin-top: 40px;
+        }
+    </style> -->
+</head>
+
+<body>
+    <div class="overlay">
+
+        <header>
+            <h1>Weather</h1>
+
+            <nav style="font-size:32px;padding-right: 40px; background: #58f244 ; color:aliceblue; color:black">
+
+               <!-- <nav> -->
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact USe</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h2>Massom Pari</h2>
+            <h1>Weather</h1>
+
+            <div class="card">
+                <div class="search-box">
+                    <input type="text" id="city" placeholder="Enter city">
+                    <button onclick="getWeather()">Search</button>
+                </div>
+
+                <div class="weather-info">
+                    <h3 id="location"></h3>
+                    <p id="temp"></p>
+                    <p id="desc"></p>
+                </div>
+
+                <div class="grid">
+                    <div class="box">
+                        <p>Feels</p>
+                        <p id="feels"></p>
+                    </div>
+                    <div class="box">
+                        <p>Humidity</p>
+                        <p id="humidity"></p>
+                    </div>
+                    <div class="box">
+                        <p>Wind</p>
+                        <p id="wind"></p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 Massom Pari</p>
+        </footer>
+
+    </div>
+
+    <script src="/weather.js">
+        async function getWeather() {
+            const city = document.getElementById("city").value;
+
+            const url = `http://api.worldweatheronline.com/premium/v1/weather.ashx?key=f5350f177250424fa3660732260104&q=${city}&format=json&num_of_days=1&aqi=yes`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+
+                const current = data.data.current_condition[0];
+
+                document.getElementById("location").innerText = city;
+                document.getElementById("temp").innerText = "Temp: " + current.temp_C + "°C";
+                document.getElementById("desc").innerText = current.weatherDesc[0].value;
+                document.getElementById("feels").innerText = current.FeelsLikeC + "°C";
+                document.getElementById("humidity").innerText = current.humidity + "%";
+                document.getElementById("wind").innerText = current.windspeedKmph + " km/h";
+
+            } catch (e) {
+                alert("Error fetching weather");
+            }
+        }
+    </script>
+
+</body>
+
+</html>
